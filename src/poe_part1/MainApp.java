@@ -12,7 +12,7 @@ public class MainApp {
     public static void main(String[] args){
         Scanner input = new Scanner(System.in);
         Login system = new Login();
-        
+        Message message = new Message();
         //Loops to keep the program running
         while (true) {
             //For displaying menu options
@@ -83,8 +83,100 @@ public class MainApp {
                     System.out.println("Invalid option.");
             
             }
+                  //PART2 QUICKCHAT
+            System.out.println("/nWelcome to QuickChat.");
+            System.out.print("/nHow many messages would you would you like to send? ");
+            /t
+            int numMessages = Integer.parseInt(input.nextLine());
+            // Track how many messages have been sent
+            int messageCount = 0;
+            //Keeps the menu running until the user quits
+            boolean running = true;
+            
+            while (running) {
+                //Displays the menu
+                System.out.println("/n==== Menu ====");
+                System.out.println("1. Send Messages");
+                System.out.println("2. Show recently sents messages");
+                System.out.println("3. Quit");
+                System.out.print("Choose an option: ");
+                int menuChoice = Integer.parseInt(input.nextLine());
+                
+                switch (menuChoice) {
+                    case 1:
+                        //Checks if user has thei limits
+                        if (messageCount >= numMessages) {
+                            System.out.println("You have raeched your message limit.");
+                            break;
+                        }
+                        
+                        String msgID = message.generateMessageID();
+                        System.out.println("Message ID generated: " + msgID);
+                        
+                        System.out.print("Enter recipient cell number: ");
+                        String recipient = input.nextLine();
+                        System.out.println(message.checkRecipientCell(recipient));
+                        
+                        System.out.print("Enter your message: ");
+                        String messageText = input.nextLine();
+                        
+                        String LengthCheck = message.validateMessageLength(messageText);
+                        System.out.println(LengthCheck);
+                        
+                        // To stop if message is too long
+                        if (!LengthCheck.equals("Message ready to send.")) {
+                            break;
+                        }
+                            //To generate the message hash
+                            String hash = message.createMessageHash(msgID, messageCount + 1, messageText);
+                            System.out.println("/nMessageID: " + msgID);
+                            System.out.println("Hash: " + hash);
+                            System.out.println("Recipient: " + recipient);
+                            System.out.println("Message: " + messageText);
+                            
+                            System.out.println("/n1. Send message");
+                            System.out.println("2. Discard message");
+                            System.out.println("3. Store message");
+                            System.out.println("Choose:");
+                            int option = Integer.parseInt(input.nextLine());
+                            
+                            System.out.println(message.sentMessage(option));
+                            // If stored, save to JSON file
+                            if (option ==3) {
+                                message.storeMessage(msgID, recipient, messageText, hash);
+                            }
+                                // Increment count if message was sent
+                                if (option == 1) {
+                                    messageCount++;
+                                }
+                                // Display total once all messages have been sent
+                                if (messageCount == numMessages) {
+                                    System.out.println("/nTotal sent: " + message.returnTotalMessages());                                
+                                }
+                                break;
+                                
+                                case 2:
+                                    //When feature is in development
+                                System.out.println("coming soon. ");
+                                break;
+                                
+                                case 3:
+                                    // When user choses to quit
+                                running = false;
+                                System.out.println("Goodbye!");
+                                break;
+                                
+                                default:
+                                    // Handles invalid menu input
+                                System.out.println("Invaild option.");
+                            }
+                            
+                        }
+                                
+                }
+            }
         }
-    }
-}
+    
+
     
 

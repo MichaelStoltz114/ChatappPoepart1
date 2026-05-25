@@ -34,5 +34,13 @@ public class UserAuth {
      public String getLastname() {
          return lastname;
      }
+     
+     public String getUsername() {
+         return username;
+     }
+     
+     public String getPassword() {
+         return password;
+     }
     
 }
