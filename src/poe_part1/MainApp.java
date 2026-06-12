@@ -86,7 +86,7 @@ public class MainApp {
                   //PART2 QUICKCHAT
             System.out.println("/nWelcome to QuickChat.");
             System.out.print("/nHow many messages would you would you like to send? ");
-            /t
+            
             int numMessages = Integer.parseInt(input.nextLine());
             // Track how many messages have been sent
             int messageCount = 0;
@@ -99,6 +99,7 @@ public class MainApp {
                 System.out.println("1. Send Messages");
                 System.out.println("2. Show recently sents messages");
                 System.out.println("3. Quit");
+                System.out.println("4. Stored Messages");
                 System.out.print("Choose an option: ");
                 int menuChoice = Integer.parseInt(input.nextLine());
                 
@@ -140,7 +141,7 @@ public class MainApp {
                             System.out.println("Choose:");
                             int option = Integer.parseInt(input.nextLine());
                             
-                            System.out.println(message.sentMessage(option));
+                            System.out.println(message.sentMessage(option, msgID, recipient, messageText, hash));
                             // If stored, save to JSON file
                             if (option ==3) {
                                 message.storeMessage(msgID, recipient, messageText, hash);
@@ -165,6 +166,56 @@ public class MainApp {
                                 running = false;
                                 System.out.println("Goodbye!");
                                 break;
+                                
+                                case 4:
+                    boolean inStoredMenu = true;
+                    while (inStoredMenu) {
+                        System.out.println("\n=== Stored Messages Menu ===");
+                        System.out.println("a. Display all stored messages");
+                        System.out.println("b. Display longest message");
+                        System.out.println("c. Search by message ID");
+                        System.out.println("d. Search by recipient");
+                        System.out.println("e. Delete message by hash");
+                        System.out.println("f. Display report");
+                        System.out.println("g. Back to main menu");
+                        System.out.print("Choose: ");
+                        String subChoice = input.nextLine();
+
+                        switch (subChoice) {
+                            case "a":
+                                System.out.println("\n--- Stored Messages ---");
+                                System.out.println(Message.getStoredMessages());
+                                break;
+                            case "b":
+                                System.out.println("\n--- Longest Message ---");
+                                System.out.println(message.getLongestMessage());
+                                break;
+                            case "c":
+                                System.out.print("Enter message ID: ");
+                                String searchID = input.nextLine();
+                                System.out.println(message.searchByMessageID(searchID));
+                                break;
+                            case "d":
+                                System.out.print("Enter recipient number: ");
+                                String searchRecipient = input.nextLine();
+                                System.out.println(message.searchByRecipient(searchRecipient));
+                                break;
+                            case "e":
+                                System.out.print("Enter message hash: ");
+                                String deleteHash = input.nextLine();
+                                System.out.println(message.deleteMessage(deleteHash));
+                                break;
+                            case "f":
+                                System.out.println(message.displayReport());
+                                break;
+                            case "g":
+                                inStoredMenu = false;
+                                break;
+                            default:
+                                System.out.println("Invalid option.");
+                        }
+                    }
+                    break;
                                 
                                 default:
                                     // Handles invalid menu input

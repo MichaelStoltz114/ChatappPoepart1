@@ -4,6 +4,7 @@
  */
 package poe_part1;
 
+import java.util.ArrayList;
 import org.junit.After;
 import org.junit.AfterClass;
 import org.junit.Before;
@@ -153,6 +154,144 @@ public class MessageTest {
         String hash = "";
         Message instance = new Message();
         instance.storeMessage(id, recipient, message, hash);
+        // TODO review the generated test code and remove the default call to fail.
+        
+    }
+
+    /**
+     * Test of getLongestMessage method, of class Message.
+     */
+    @Test
+    public void testGetLongestMessage() {
+        System.out.println("getLongestMessage");
+        Message instance = new Message();
+        String expResult = "";
+        String result = instance.getLongestMessage();
+        assertEquals(expResult, result);
+        // TODO review the generated test code and remove the default call to fail.
+        
+    }
+
+    /**
+     * Test of searchByMessageID method, of class Message.
+     */
+    @Test
+    public void testSearchByMessageID() {
+        System.out.println("searchByMessageID");
+        String id = "";
+        Message instance = new Message();
+        String expResult = "";
+        String result = instance.searchByMessageID(id);
+        assertEquals(expResult, result);
+        // TODO review the generated test code and remove the default call to fail.
+        
+    }
+
+    /**
+     * Test of searchByRecipient method, of class Message.
+     */
+    @Test
+    public void testSearchByRecipient() {
+        System.out.println("searchByRecipient");
+        String recipient = "";
+        Message instance = new Message();
+        String expResult = "";
+        String result = instance.searchByRecipient(recipient);
+        assertEquals(expResult, result);
+        // TODO review the generated test code and remove the default call to fail.
+        
+    }
+
+    /**
+     * Test of deleteMessage method, of class Message.
+     */
+    @Test
+    public void testDeleteMessage() {
+        System.out.println("deleteMessage");
+        String hash = "";
+        Message instance = new Message();
+        String expResult = "";
+        String result = instance.deleteMessage(hash);
+        assertEquals(expResult, result);
+        // TODO review the generated test code and remove the default call to fail.
+        
+    }
+
+    /**
+     * Test of displayReport method, of class Message.
+     */
+    @Test
+    public void testDisplayReport() {
+        System.out.println("displayReport");
+        Message instance = new Message();
+        String expResult = "";
+        String result = instance.displayReport();
+        assertEquals(expResult, result);
+        // TODO review the generated test code and remove the default call to fail.
+        
+    }
+
+    /**
+     * Test of getSentMessages method, of class Message.
+     */
+    @Test
+    public void testGetSentMessages() {
+        System.out.println("getSentMessages");
+        ArrayList<String> expResult = null;
+        ArrayList<String> result = Message.getSentMessages();
+        assertEquals(expResult, result);
+        // TODO review the generated test code and remove the default call to fail.
+    
+    }
+
+    /**
+     * Test of getDisregerdedMessages method, of class Message.
+     */
+    @Test
+    public void testGetDisregerdedMessages() {
+        System.out.println("getDisregerdedMessages");
+        ArrayList<String> expResult = null;
+        ArrayList<String> result = Message.getDisregerdedMessages();
+        assertEquals(expResult, result);
+        // TODO review the generated test code and remove the default call to fail.
+        
+    }
+
+    /**
+     * Test of getStoredMessages method, of class Message.
+     */
+    @Test
+    public void testGetStoredMessages() {
+        System.out.println("getStoredMessages");
+        ArrayList<String> expResult = null;
+        ArrayList<String> result = Message.getStoredMessages();
+        assertEquals(expResult, result);
+        // TODO review the generated test code and remove the default call to fail.
+        
+    }
+
+    /**
+     * Test of getMessageHashes method, of class Message.
+     */
+    @Test
+    public void testGetMessageHashes() {
+        System.out.println("getMessageHashes");
+        ArrayList<String> expResult = null;
+        ArrayList<String> result = Message.getMessageHashes();
+        assertEquals(expResult, result);
+        // TODO review the generated test code and remove the default call to fail.
+        
+    }
+
+    /**
+     * Test of getMessageIDs method, of class Message.
+     */
+    @Test
+    public void testGetMessageIDs() {
+        System.out.println("getMessageIDs");
+        ArrayList<String> expResult = null;
+        ArrayList<String> result = Message.getMessageIDs();
+        assertEquals(expResult, result);
         // TODO review the generated test code and remove the default call to fail.
         
     }
